@@ -1,9 +1,22 @@
 @import "tailwindcss";
 
+:root {
+  --font-helvetica: "Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto,
+    sans-serif;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-helvetica);
+  --font-heading: var(--font-helvetica);
+}
+
+html {
+  font-family: var(--font-helvetica);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background: #060605;
+  color: #f4f1ea;
 }
