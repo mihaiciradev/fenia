@@ -19,7 +19,7 @@ const originToFlip = origin => {
 };
 
 const SideRays = ({
-  speed = 2.5,
+  speed = 3,
   rayColor1 = '#EAB308',
   rayColor2 = '#96c8ff',
   intensity = 2,

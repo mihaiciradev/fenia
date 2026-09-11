@@ -9,7 +9,7 @@ export default function Home() {
           rayColor1="#EAB308"
           rayColor2="#96c8ff"
           origin="top-right"
-          speed={1.6}
+          speed={3}
           intensity={2}
           spread={2}
           tilt={0}
