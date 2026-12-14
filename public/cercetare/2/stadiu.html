@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FENIA: unde suntem</title>
+<style>
+:root{--page:#f6f4ef;--surface:#fff;--ink:#191919;--ink2:#5f5b53;--line:#e4e0d6;--gold:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.75 "Segoe UI",system-ui,Arial,sans-serif}
+header{background:#060605;color:#faf7f0;padding:44px 24px 34px}
+header .in,main{max-width:820px;margin:0 auto}
+header h1{margin:0;font-size:36px;letter-spacing:.16em;font-weight:800}
+header .bar{width:72px;height:2px;background:#EAB308;box-shadow:0 0 18px 2px rgba(234,179,8,.55);margin:14px 0 18px}
+header h2{margin:0;font-size:22px}
+main{padding:36px 24px 60px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 32px}
+.box p{margin:0 0 14px}
+.box b{font-weight:700}
+.box h3{margin:6px 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.box ol{margin:0;padding-left:22px}.box li{margin:4px 0}
+.links{margin-top:22px;font-size:14px;color:var(--ink2)}
+.links a{color:#1f5fae}
+footer{border-top:1px solid var(--line);padding:22px;color:var(--ink2);font-size:13px;text-align:center}
+</style></head><body>
+<header><div class="in"><h1>FENIA</h1><div class="bar"></div><h2>Unde suntem</h2></div></header>
+<main>
+<div class="box">
+<p><b>Scopul mare</b> al FENIA e ca, din pozele dronei, să obținem automat pentru fiecare parcelă și fiecare zbor cifre obiective despre plante: vigoare, acoperire, înălțime, număr de plante. Din ele vrem curbele de creștere și evaluarea genotipurilor (specii, soiuri, linii de ameliorare), ca sprijin pentru selecția în ameliorare. <b>Scopul acum</b> e să stabilim cum trebuie zburat și prelucrat ca să ajungem acolo.</p>
+<p><b>Ce am făcut:</b> am analizat cu programul nostru, fără inteligență artificială, zborul de test făcut la centrul de cercetare.</p>
+<p><b>Ce am reușit:</b> să suprapunem corect cele 4 canale spectrale în pozele făcute drept în jos de la cel puțin ~2 m, să calculăm indicii de vegetație (NDVI, NDRE) și să măsurăm automat distanța dintre rânduri. Am arătat și că NDVI-ul mediu pe o zonă rămâne corect până la 20 m înălțime, pe când numărarea plantelor merge doar de aproape.</p>
+<p><b>Ce nu am reușit:</b> să dăm cifre pe parcele. Pozele au fost făcute manual, toate în același loc, deci nu se poate face o hartă. RTK-ul nu a avut corecții, iar fără panou de calibrare NDVI-ul nu se poate compara între zile.</p>
+<p>Am comparat și programele care fac harta din poze: DJI Terra Agriculture (~300 USD pe an) și OpenDroneMap, gratuit și mai complet, pentru că face și înălțimea plantelor.</p>
+<h3>Planul următor</h3>
+<ol>
+<li>Cerem de la centrul de cercetare planul experienței, mărimea ei și lista echipamentelor: licență Terra, abonament RTK, panou de calibrare.</li>
+<li>Facem un zbor automat de cartografiere cu camera în jos, la ~10 m, cu RTK pe „FIX” și cu panou de calibrare.</li>
+<li>Facem harta în ambele programe și o păstrăm pe cea mai bună.</li>
+<li>Scriem partea care găsește parcelele și calculează cifrele pe fiecare parcelă.</li>
+</ol>
+</div>
+<div class="links">Detalii: <a href="raport.html">raportul complet al zborului de test</a> · <a href="programe_cartografiere.html">comparația programelor pentru hartă</a></div>
+</main>
+<footer>FENIA · stadiul proiectului</footer>
+</body></html>

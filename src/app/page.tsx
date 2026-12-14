@@ -51,6 +51,13 @@ export default function Home() {
           de selecție în programele de ameliorare.
         </p>
 
+        <a
+          href="/cercetare/2"
+          className="mt-10 inline-block text-[14px] font-semibold tracking-wide text-[#EAB308] hover:text-[#faf7f0]"
+        >
+          Cercetarea nr. 2: zborul de test →
+        </a>
+
         <p className="mt-14 text-[13px] font-normal tracking-wide text-[#8a857a]">
           Proiect în derulare · Timișoara, România
         </p>

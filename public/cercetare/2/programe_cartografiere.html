@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FENIA: ce program folosim pentru hărțile din pozele dronei</title>
+<style>
+:root{--page:#f6f4ef;--surface:#fff;--ink:#191919;--ink2:#5f5b53;--line:#e4e0d6;--gold:#b8860b;--gold-bg:#fdf6e3;--ok:#0a7d24;--ok-bg:#e8f5eb;--bad:#b3261e;--bad-bg:#fdecea;--warn:#a15c00;--warn-bg:#fff3e0;--q:#1f5fae;--q-bg:#eaf1fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+header{background:#060605;color:#faf7f0;padding:44px 24px 34px}
+header .in,main{max-width:1080px;margin:0 auto}
+header h1{margin:0;font-size:36px;letter-spacing:.16em;font-weight:800}
+header .bar{width:72px;height:2px;background:#EAB308;box-shadow:0 0 18px 2px rgba(234,179,8,.55);margin:14px 0 18px}
+header h2{margin:0 0 8px;font-size:21px}
+header p{margin:0;color:#b9b4a8;max-width:72ch}
+main{padding:10px 24px 70px}
+h3{font-size:22px;margin:44px 0 10px}
+h4{font-size:17px;margin:22px 0 6px}
+p,li{max-width:80ch}
+.lead{font-size:18px;color:var(--ink2)}
+.note{background:var(--gold-bg);border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:88ch}
+.note.q{background:var(--q-bg);border-color:var(--q)}.note.ok{background:var(--ok-bg);border-color:var(--ok)}
+.note p{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1eee6;font-weight:650;font-size:13px;color:var(--ink2)}
+th small{display:block;font-weight:400}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:650}
+td small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+tr.grp td{background:#f8f6f0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:8px 14px}
+.y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}.m{color:var(--warn);font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.flow>div{padding:16px 16px 14px;border-right:1px solid var(--line);position:relative}
+.flow>div:last-child{border-right:0}
+.flow .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#060605;color:#EAB308;font-weight:800;font-size:14px;margin-bottom:6px}
+.flow h5{margin:0 0 4px;font-size:15px}
+.flow p{margin:0;font-size:14px;color:var(--ink2)}
+.flow .who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#efece4;color:var(--ink2)}
+.flow .hl{background:var(--gold-bg)}
+.flow .hl .who{background:var(--gold);color:#fff}
+.flow .io{display:block;margin-top:8px;font-size:12.5px;color:var(--ink2)}
+@media (max-width:820px){.flow{grid-template-columns:1fr 1fr}.flow>div:nth-child(2){border-right:0}.flow>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{margin:0 0 4px}.card .price{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.card ul{margin:6px 0 0;padding-left:18px}.card li{font-size:14.5px;margin:3px 0}
+.card.a{border-top:4px solid var(--ok)}.card.b{border-top:4px solid var(--q)}
+ol.rec>li{margin:12px 0}
+.src{font-size:13px;color:var(--ink2)}.src a{color:var(--q)}
+footer{border-top:1px solid var(--line);padding:22px;color:var(--ink2);font-size:13px;text-align:center}
+</style></head><body>
+<header><div class="in">
+<h1>FENIA</h1><div class="bar"></div>
+<h2>Ce program folosim pentru hărțile din pozele dronei</h2>
+<p>Comparație între DJI Terra, programul producătorului dronei, și OpenDroneMap, o alternativă gratuită: ce face fiecare, cât costă și ce ne trebuie de fapt pentru FENIA. Completare la raportul zborului din 3 decembrie 2026.</p>
+</div></header>
+<main>
+
+<h3>Pe scurt</h3>
+<p class="lead">Avem două variante bune. <b>DJI Terra</b> e programul făcut de DJI pentru drona noastră. Se descarcă gratuit, dar pentru procesare cere o licență plătită: varianta pentru agricultură costă ~300 USD pe an. <b>OpenDroneMap</b> e gratuit și face aceleași hărți, plus câteva lucruri pe care Terra le oferă doar în variantele scumpe. Propunem să le încercăm pe amândouă pe același zbor și să decidem după rezultat.</p>
+
+<h3>Ce face programul și când intervine</h3>
+<p>Drona nu face o hartă. Face sute de poze, fiecare cu o bucată mică de teren. Programul de cartografiere le „coase” într-o singură imagine mare, la scară, în care fiecare pixel are coordonate reale. Abia pe imaginea aceasta se pot găsi parcelele și calcula cifrele.</p>
+<div class="flow">
+<div><span class="num">1</span><h5>Zborul</h5><p>Drona zboară automat peste toată experiența și face poze care se suprapun.</p><span class="io">Rezultă: câteva sute de poze pe card</span><span class="who">pe teren</span></div>
+<div class="hl"><span class="num">2</span><h5>Harta</h5><p>Pe calculator, programul de cartografiere primește dosarul cu poze și le coase într-o hartă, câte una pentru fiecare canal spectral.</p><span class="io">Rezultă: câteva fișiere-hartă (GeoTIFF)</span><span class="who">DJI Terra sau OpenDroneMap</span></div>
+<div><span class="num">3</span><h5>Parcelele</h5><p>Pe hartă se desenează grila de parcele, după alei, și fiecare parcelă primește soiul din planul experienței.</p><span class="io">Rezultă: harta împărțită pe parcele</span><span class="who">scripturile FENIA</span></div>
+<div><span class="num">4</span><h5>Cifrele</h5><p>Pentru fiecare parcelă se calculează NDVI, acoperirea, înălțimea, apoi tabelul pe soiuri și pe zile de zbor.</p><span class="io">Rezultă: tabel Excel și date pentru platformă</span><span class="who">scripturile FENIA</span></div>
+</div>
+<p>Programul de cartografiere face doar <b>pasul 2</b>, după fiecare zbor. Pașii 3 și 4 nu îi face niciun program de pe piață, pentru că ei nu știu nimic despre parcele și soiuri. Pe aceștia îi fac scripturile pe care le scriem pentru FENIA, aceleași cu care s-a făcut și raportul din decembrie. De aceea alegerea programului contează doar pentru calitatea hărții, nu pentru rezultatul final.</p>
+
+<h3>Ce ne trebuie de la pasul 2</h3>
+<div class="tw"><table>
+<thead><tr><th>Ce ne trebuie</th><th>De ce</th><th>Cât de important</th></tr></thead><tbody>
+<tr><td>Hartă multispectrală (cele 4 canale)</td><td>Din ea calculăm NDVI, NDRE și acoperirea pe parcelă</td><td class="y">esențial</td></tr>
+<tr><td>Hărți din zile diferite care se suprapun exact</td><td>Ca să urmărim aceeași parcelă în timp. Se obține cu RTK funcțional la zbor, cu puncte de control la sol sau cu corecție PPK după zbor</td><td class="y">esențial</td></tr>
+<tr><td>Model 3D al terenului și al plantelor</td><td>Din el calculăm înălțimea plantelor, un indicator important în ameliorare. Contează mai ales din primăvară</td><td class="m">important mai târziu</td></tr>
+<tr><td>Coordonate în sistemul folosit în România (Stereo 70)</td><td>Util dacă vrem să suprapunem hărțile cu planuri cadastrale sau măsurători topografice. Se poate face și ulterior</td><td>opțional</td></tr>
+<tr><td>Hărți de stropit variabil pentru drone agricole</td><td>Nu e scopul FENIA</td><td>nu ne trebuie</td></tr>
+</tbody></table></div>
+
+<h3>Comparație pe ce ne trebuie</h3>
+<p>Funcțiile DJI Terra sunt luate din tabelul oficial de versiuni din manualul DJI Terra.</p>
+<div class="tw"><table>
+<thead><tr><th>Funcție</th><th>DJI Terra Agriculture<small>~300 USD / an</small></th><th>DJI Terra Standard<small>~1.850 USD / an</small></th><th>DJI Terra Education<small>~3.200-3.600 USD, permanent</small></th><th>OpenDroneMap<small>gratuit</small></th></tr></thead><tbody>
+<tr class="grp"><td colspan="5">Esențiale</td></tr>
+<tr><td>Hartă multispectrală 2D</td><td class="y">da</td><td class="y">da</td><td class="y">da</td><td class="y">da<small>suportă drona noastră</small></td></tr>
+<tr><td>Hărți NDVI, NDRE</td><td class="y">da</td><td class="y">da</td><td class="y">da</td><td class="y">da<small>sau le calculăm noi din hartă</small></td></tr>
+<tr><td>Corecție PPK după zbor</td><td class="n">nu</td><td class="y">da</td><td class="y">da</td><td class="m">separat<small>cu un program gratuit (RTKLIB)</small></td></tr>
+<tr><td>Puncte de control la sol</td><td class="n">nu</td><td class="y">da</td><td class="y">da</td><td class="y">da</td></tr>
+<tr class="grp"><td colspan="5">Importante mai târziu</td></tr>
+<tr><td>Model 3D, model al suprafeței (pentru înălțimea plantelor)</td><td class="n">nu</td><td class="y">da</td><td class="y">da</td><td class="y">da</td></tr>
+<tr><td>Alegerea sistemului de coordonate</td><td class="n">nu</td><td class="y">da</td><td class="y">da</td><td class="y">da</td></tr>
+<tr class="grp"><td colspan="5">Practic</td></tr>
+<tr><td>Calculatoare pe licență</td><td>3</td><td>1</td><td>10</td><td>oricâte</td></tr>
+<tr><td>Limită de poze pe hartă</td><td>fără</td><td>fără</td><td class="m">500<small>la ~10 m înseamnă cam 0,3 ha pe hartă</small></td><td>fără</td></tr>
+<tr><td>Instalare și folosire</td><td class="y">ușor</td><td class="y">ușor</td><td class="y">ușor</td><td class="m">mai greu<small>instalarea și reglajele cer o zi de lucru o singură dată</small></td></tr>
+<tr><td>Se poate automatiza din scripturile noastre</td><td class="m">greu</td><td class="m">greu</td><td class="m">greu</td><td class="y">da</td></tr>
+<tr><td>Cum se calculează reflectanța</td><td class="m">nedocumentat clar</td><td class="m">nedocumentat clar</td><td class="m">nedocumentat clar</td><td class="y">documentat, cod deschis</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>Despre valorile NDVI din DJI Terra.</b> Formula NDVI din Terra este cea standard, deci rezultatele se pot compara cu alte programe. Ce nu e documentat clar e felul în care Terra transformă pozele în reflectanță înainte de NDVI. Pentru măsurători comparabile între zile ne bazăm oricum pe panoul de calibrare.</p></div>
+
+<h3>Ce ar însemna fiecare variantă pentru noi</h3>
+<div class="cards">
+<div class="card b"><h4>DJI Terra Agriculture</h4><div class="price">~300 USD pe an, 3 calculatoare</div>
+<ul>
+<li>Face exact partea principală de care avem nevoie acum: harta multispectrală. Nu am folosi 5% din program, ci chiar funcția lui de bază.</li>
+<li>Nu are corecție PPK și nici puncte de control. Asta merge doar dacă RTK funcționează la fiecare zbor (abonament NTRIP și „FIX” la decolare).</li>
+<li>Nu face model 3D, deci nici înălțimea plantelor. Pentru asta ar trebui trecut la Standard (~1.850 USD pe an) sau folosit OpenDroneMap în paralel.</li>
+</ul></div>
+<div class="card a"><h4>OpenDroneMap</h4><div class="price">gratuit</div>
+<ul>
+<li>Face harta multispectrală, modelul 3D și înălțimea plantelor, plus punctele de control. Acoperă și ce i-ar lipsi lui Terra Agriculture.</li>
+<li>Se leagă direct de scripturile FENIA: după zbor, totul poate rula automat.</li>
+<li>Prima instalare și reglaj cer o zi de lucru, pe care o facem noi. Harta poate ieși puțin mai slab decât în Terra; o verificăm pe primul zbor.</li>
+</ul></div>
+</div>
+<p style="font-size:14px;color:var(--ink2)">Varianta <b>Education</b> pare potrivită pentru un centru de cercetare (funcții complete, 10 calculatoare, licență permanentă), dar limita de 500 de poze pe hartă înseamnă hărți mici sau împărțite în bucăți. Merită luată în calcul doar dacă experiența e mică.</p>
+
+<h3>Ce propunem</h3>
+<ol class="rec">
+<li><b>Întrebăm centrul de cercetare dacă are deja o licență DJI Terra</b> și ce variantă. Dacă are, o folosim.</li>
+<li><b>Cerem de la DJI o licență de probă gratuită</b> (formularul de pe pagina DJI Terra). DJI oferă licențe de probă pentru 1-6 luni.</li>
+<li><b>Instalăm OpenDroneMap</b> pe calculatorul nostru, fără costuri.</li>
+<li><b>La primul zbor de cartografiere facem harta în ambele programe</b> și le comparăm: calitatea hărții, cât de bine se aliniază canalele, cât durează, cât de ușor se lucrează.</li>
+<li><b>Decidem după rezultat.</b> Dacă OpenDroneMap dă o hartă la fel de bună, rămânem la el. Dacă Terra e clar mai bun, luăm Agriculture (~300 USD pe an) pentru hărți și folosim OpenDroneMap doar pentru înălțimea plantelor.</li>
+</ol>
+<div class="note ok"><p><b>Indiferent de program</b>, condiția ca hărțile să fie bune e aceeași: zbor automat de cartografiere, cu camera drept în jos, RTK cu „FIX” și panou de calibrare. Fără ele, niciun program nu poate scoate o hartă bună.</p></div>
+
+<h3>Prețuri</h3>
+<div class="tw"><table>
+<thead><tr><th>Program</th><th>Preț</th><th>Observații</th></tr></thead><tbody>
+<tr><td>DJI Terra Agriculture</td><td>~300 USD / an</td><td>3 calculatoare, doar anual</td></tr>
+<tr><td>DJI Terra Standard</td><td>~1.700-1.850 USD / an sau ~4.800-5.300 USD permanent</td><td>1 calculator</td></tr>
+<tr><td>DJI Terra Flagship</td><td>~3.400-3.700 USD / an</td><td>Pentru LiDAR și rețele electrice, nu ne trebuie</td></tr>
+<tr><td>DJI Terra Education</td><td>~3.200-3.600 USD, permanent</td><td>10 calculatoare, maximum 500 de poze pe hartă, pentru instituții de învățământ și cercetare</td></tr>
+<tr><td>OpenDroneMap (WebODM)</td><td>gratuit</td><td>Varianta în cloud, opțională, are abonamente de la ~24 USD pe lună</td></tr>
+<tr><td>Pix4Dfields</td><td>~1.990 USD / an</td><td>Alternativă plătită, fără avantaj clar față de Terra</td></tr>
+<tr><td>Agisoft Metashape Pro</td><td>~3.500 USD, permanent</td><td>Foarte bun, dar scump și greu de învățat</td></tr>
+</tbody></table></div>
+<p class="src">Prețurile sunt din magazinele DJI, de la dealeri și din comparații publicate în 2026. Sursele diferă puțin între ele, de aceea unele sunt date ca interval. Verificați înainte de cumpărare.</p>
+
+<h3>Surse</h3>
+<ul class="src">
+<li><a href="https://terra.dji.com/user-manual/en/overview/software-version.html">Manualul DJI Terra: versiuni și funcții (tabelul oficial)</a></li>
+<li><a href="https://store.dji.com/product/dji-terra">DJI Store: DJI Terra Agriculture</a></li>
+<li><a href="https://www.dji.com/en/dji-terra">Pagina DJI Terra (formular pentru licența de probă)</a></li>
+<li><a href="https://www.heliguy.com/blogs/knowledge-base/what-licences-are-available-for-dji-terra">Licențele DJI Terra (Heliguy)</a></li>
+<li><a href="https://advexure.com/products/dji-terra-pro-education">DJI Terra Education, 10 calculatoare (Advexure)</a></li>
+<li><a href="https://drone-parts-center.com/en/product/dji-terra-edu-permanent-10-devices/">DJI Terra Education (Drone Parts Center)</a></li>
+<li><a href="https://www.skyebrowse.com/news/posts/dji-terra-vs-pix4d">DJI Terra vs Pix4D, prețuri 2026</a></li>
+<li><a href="https://dronebundle.com/blog/dji-terra">DJI Terra 2026 (dronebundle.com)</a></li>
+<li><a href="https://geonadir.com/multispectral-mapping-made-easy-hands-on-with-the-dji-mavic-3-multispectral-and-terra-app/">Test independent Mavic 3M și DJI Terra (GeoNadir)</a></li>
+<li><a href="https://docs.opendronemap.org/id/multispectral/">OpenDroneMap: documentația pentru multispectral</a></li>
+<li><a href="https://webodm.net/pricing">WebODM: prețuri pentru varianta în cloud</a></li>
+<li><a href="https://www.pix-pro.com/blog/photogrammetry-software-prices-2026">Prețuri programe de fotogrammetrie 2026</a></li>
+</ul>
+</main>
+<footer>FENIA · completare la raportul din 3 decembrie 2026 · informații verificate în decembrie 2026</footer>
+</body></html>
